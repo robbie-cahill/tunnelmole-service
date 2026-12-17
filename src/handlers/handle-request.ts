@@ -6,6 +6,7 @@ import ForwardedResponseMessage from "../messages/forwarded-response-message";
 import { nanoid } from 'nanoid';
 import websocket from "../../websocket";
 import { logResponse } from "../logging/log-response";
+import sanitizeForwardedHeaders from "../http/sanitize-forwarded-headers";
 
 const capitalize = require('capitalize');
 const tenMinutesInMilliseconds = 300000;
@@ -24,9 +25,10 @@ const handleRequest = async function(request : Request, response : Response) {
     }
 
     const headers = {};
-    for (const key in request.headers) {
+    const sanitizedRequestHeaders = sanitizeForwardedHeaders(request.headers);
+    for (const key in sanitizedRequestHeaders) {
         const name = capitalize.words(key);
-        const value = request.headers[key];
+        const value = sanitizedRequestHeaders[key];
         headers[name] = value;
     }
 
@@ -51,8 +53,6 @@ const handleRequest = async function(request : Request, response : Response) {
         try {
             const forwardedResponseMessage : ForwardedResponseMessage = JSON.parse(text);
             logResponse(forwardedResponseMessage, hostname); // Log if debug logging is enabled
-            const body = Buffer.from(forwardedResponseMessage.body, 'base64');
-            forwardedResponseMessage.headers['x-forwarded-for'] = connection.websocket.ipAddress;
 
             // Bail if this handler is not for the request that created it
             if (forwardedResponseMessage.requestId !== requestId) {
@@ -60,13 +60,17 @@ const handleRequest = async function(request : Request, response : Response) {
             }
 
             if (forwardedResponseMessage.type === 'forwardedResponse') {
+                const body = Buffer.from(forwardedResponseMessage.body, 'base64');
+                const sanitizedResponseHeaders = sanitizeForwardedHeaders(forwardedResponseMessage.headers);
+
                 response.status(forwardedResponseMessage.statusCode);
 
-                for (const name in forwardedResponseMessage.headers) {
-                    const value = forwardedResponseMessage.headers[name];
+                for (const name in sanitizedResponseHeaders) {
+                    const value = sanitizedResponseHeaders[name];
                     response.header(capitalize.words(name), value);
                 }
 
+                response.header('X-Forwarded-For', connection.websocket.ipAddress);
                 response.send(body);
             }
 
