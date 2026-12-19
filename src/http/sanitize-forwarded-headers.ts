@@ -60,3 +60,4 @@ const sanitizeForwardedHeaders = (headers: HeaderMap): HeaderMap => {
 
 export default sanitizeForwardedHeaders;
 export { sanitizeForwardedHeaders };
+export type { HeaderMap, HeaderValue };

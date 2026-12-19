@@ -1,0 +1,18 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "strict": true,
+        "noEmit": true
+    },
+    "include": [
+        "app.ts",
+        "config.ts",
+        "constants.ts",
+        "jest.config.ts",
+        "message-handlers.ts",
+        "security/**/*.ts",
+        "src/**/*.ts",
+        "srv/**/*.ts",
+        "websocket.ts"
+    ]
+}

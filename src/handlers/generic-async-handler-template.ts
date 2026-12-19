@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 
-const genericAction = async function(request : Request, response : Response) {
-
+const genericAction = async function(_request : Request, _response : Response): Promise<void> {
+    await Promise.resolve();
 }
 
 export default genericAction;

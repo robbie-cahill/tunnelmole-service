@@ -1,9 +1,9 @@
 import HostipWebSocket from './websocket/host-ip-websocket';
 
-export default class Connection
+export default interface Connection
 {
-    hostname : string;
-    clientId : string;
+    hostname: string;
+    clientId: string;
     ipAddress: string;
     apiKey: string;
     websocket: HostipWebSocket;

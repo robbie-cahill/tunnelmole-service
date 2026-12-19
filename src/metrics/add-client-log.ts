@@ -3,10 +3,10 @@ import config from "../../config";
 import { getConnection } from "../mysql/connection";
 
 export default async function addClientLog(clientId: string, eventKey: string, eventValue: string): Promise<void> {
-    const connection = await getConnection();
-    const enableLogging = config.runtime.enableLogging ?? false;
+    const connection = getConnection();
+    const isLoggingEnabled = config.runtime.enableLogging ?? false;
 
-    if (!enableLogging) {
+    if (!isLoggingEnabled) {
         return;
     }
 

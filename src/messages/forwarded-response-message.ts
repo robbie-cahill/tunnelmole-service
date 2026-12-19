@@ -1,3 +1,4 @@
+import { HeaderMap } from "../http/sanitize-forwarded-headers";
 
 export default interface ForwardedResponseMessage
 {
@@ -5,6 +6,6 @@ export default interface ForwardedResponseMessage
     requestId: string,
     url: string,
     statusCode: number,
-    headers: any,
+    headers: HeaderMap,
     body: string // Base64 encoded
 }

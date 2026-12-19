@@ -1,5 +1,7 @@
 const OK_NO_CONTENT = 204;
+const PAYLOAD_TOO_LARGE = 413;
 
 export {
-    OK_NO_CONTENT
+    OK_NO_CONTENT,
+    PAYLOAD_TOO_LARGE
 }

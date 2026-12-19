@@ -1,3 +1,3 @@
 import config from "../config";
 
-export const bannedClientIds = config.server.bannedClientIds;
+export const BANNED_CLIENT_IDS = config.server.bannedClientIds ?? [];

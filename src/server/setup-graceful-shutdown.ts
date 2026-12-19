@@ -1,9 +1,9 @@
 import ClientMessage from "../messages/client-message";
 import Proxy from "../proxy";
 
-const setupGracefulShutdown = () => {
-    const handleShutdown = () => {
-        console.log("The Server is shutting down. Notifying clients... ");
+const setupGracefulShutdown = (): void => {
+    const handleShutdown = (): void => {
+        console.warn("The Server is shutting down. Notifying clients... ");
 
         const proxy = Proxy.getInstance();
 
@@ -23,7 +23,7 @@ const setupGracefulShutdown = () => {
             }
         });
         
-        console.log("All clients have been notified of shutdown, shutting down");
+        console.warn("All clients have been notified of shutdown, shutting down");
         process.exit(0);
     };
 

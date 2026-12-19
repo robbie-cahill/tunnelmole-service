@@ -33,14 +33,14 @@ const reserveDomain = async(reservedDomain: ReservedDomain): Promise<string> => 
         const domainLimit = await getDomainLimit(apiKey);
 
         if (domainCount > domainLimit) {
-            console.info(`API Key ${apiKey} has a limit of ${domainLimit} but tried to reserve ${domainCount} domains`);
+            console.warn(`API Key ${apiKey} has a limit of ${domainLimit} but tried to reserve ${domainCount} domains`);
             return TOO_MANY_DOMAINS;
         }
 
         await addReservedDomain(reservedDomain);
         return SUCCESS;
     } catch (error) {
-        console.log(`Error reserving domain: ${JSON.stringify(error)}`)
+        console.warn(`Error reserving domain: ${JSON.stringify(error)}`)
         return ERROR;
     }
 }

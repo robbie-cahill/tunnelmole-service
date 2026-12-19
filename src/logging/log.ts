@@ -1,10 +1,10 @@
 import config from "../../config";
 
-export default async function log(message: string, level : 'info'|'warning'|'error' = 'info') {
+export default function log(message: unknown, level : 'info'|'warning'|'error' = 'info'): void {
     switch (level) {
         case 'info':
             if (config.runtime.debug) {
-                console.info(message);
+                console.warn(message);
             }
             break;
         case 'warning':
@@ -14,7 +14,7 @@ export default async function log(message: string, level : 'info'|'warning'|'err
             console.error(message);
             break;
         default:
-            console.info(message);
+            console.warn(message);
             break;
     }
 }

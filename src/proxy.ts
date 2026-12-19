@@ -5,24 +5,24 @@ export default class Proxy {
     private static instance : Proxy;
 
     // @todo: see if any cleanup is needed i.e. when clients disconnect
-    connections : Array<Connection> = [];
+    connections : Connection[] = [];
 
     findConnectionByClientId(clientId : string) : Connection|undefined {
-        const connection : Connection|undefined = this.connections.find(connection => connection.clientId === clientId);
+        const connection : Connection|undefined = this.connections.find(candidate => candidate.clientId === clientId);
         return connection;
     }
 
     findConnectionsByClientIdAndIpAddress(clientId: string, ipAddress: string): Connection[] {
-        return this.connections.filter((connection: Connection) => connection.clientId === clientId || connection.ipAddress === ipAddress);        
+        return this.connections.filter((candidate: Connection) => candidate.clientId === clientId || candidate.ipAddress === ipAddress);
     }
 
     findConnectionByHostname(hostname : string) : Connection|undefined {
-        const connection : Connection|undefined = this.connections.find(connection => connection.hostname === hostname);
+        const connection : Connection|undefined = this.connections.find(candidate => candidate.hostname === hostname);
         return connection;
     }
 
     addConnection(hostname: string, websocket: HostipWebSocket, clientId: string, apiKey: string, ipAddress: string): void {
-        websocket.tunnelmoleClientId = clientId;
+        Object.assign(websocket, { tunnelmoleClientId: clientId });
 
         const connection : Connection = {
             hostname,
@@ -35,7 +35,7 @@ export default class Proxy {
         this.connections.push(connection);
     }
 
-    deleteConnection(clientId: string) {
+    deleteConnection(clientId: string): void {
         for (let i = 0; i < this.connections.length; i++) {
             const connection = this.connections[i];
 
@@ -45,12 +45,16 @@ export default class Proxy {
         }
     }
 
-    listConnections() {
+    listConnections(): Connection[] {
         return this.connections;
     }
 
     replaceWebsocket(hostname : string, websocket: HostipWebSocket) : void {
-        const connection : Connection = this.findConnectionByHostname(hostname);
+        const connection = this.findConnectionByHostname(hostname);
+        if (connection === undefined) {
+            return;
+        }
+
         connection.websocket.close(); // clean up existing connection
         connection.websocket = websocket; // overwrite connection
     }
