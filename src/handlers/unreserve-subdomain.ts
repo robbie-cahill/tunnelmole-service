@@ -8,8 +8,8 @@ interface UnReserveDomainRequest {
     subdomain: string
 }
 
-const unreserveSubdomain = async function(request : Request, response : Response) {
-    const unReserveDomainRequest: UnReserveDomainRequest = parseJson(request.body);
+const unreserveSubdomain = async function(request : Request, response : Response): Promise<void> {
+    const unReserveDomainRequest = parseJson(request.body as Buffer) as UnReserveDomainRequest;
     const { apiKey, subdomain } = unReserveDomainRequest;
     await deleteReservedDomain(apiKey, subdomain);
     response.status(OK_NO_CONTENT);

@@ -8,7 +8,9 @@
     "watch": "tsc -p ./ -w",
     "test": "npm run build && jest",
     "start": "npm run watch & nodemon dist/srv/index.js",
-    "start-prod": "node dist/srv/index.js"
+    "start-prod": "node dist/srv/index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "author": "",
   "license": "AGPL-3.0-or-later",
@@ -40,8 +42,15 @@
   "devDependencies": {
     "@babel/preset-env": "^7.22.9",
     "@babel/preset-typescript": "^7.22.5",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
     "@types/jest": "^29.5.3",
+    "eslint": "^10.17.0",
+    "eslint-plugin-promise": "^7.3.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.15.0",
     "nodemon": "^3.1.7",
-    "ts-node": "^10.9.1"
+    "ts-node": "^10.9.1",
+    "typescript-eslint": "^8.76.0"
   }
 }

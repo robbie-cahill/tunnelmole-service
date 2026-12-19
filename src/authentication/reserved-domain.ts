@@ -1,5 +1,6 @@
 // Hardcode to 100 to prevent abuse
-const getDomainLimit = async (apiKey: string): Promise<number> => {
+const getDomainLimit = async (_apiKey: string): Promise<number> => {
+    await Promise.resolve();
     return 100;
 }
 

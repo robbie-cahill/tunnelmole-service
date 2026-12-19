@@ -3,11 +3,11 @@ import config from "../../config";
 import { Message } from "../telemetry/message";
 import { getConnection } from "../mysql/connection";
 
-const logTelemetryMessage = async function(message: Message) {
-    const connection = await getConnection();
-    const enableLogging = config.runtime.enableLogging ?? false;
+const logTelemetryMessage = async function(message: Message): Promise<void> {
+    const connection = getConnection();
+    const isLoggingEnabled = config.runtime.enableLogging ?? false;
 
-    if (!enableLogging) {
+    if (!isLoggingEnabled) {
         return;
     }
 

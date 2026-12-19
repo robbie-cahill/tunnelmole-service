@@ -1,5 +1,5 @@
 import config from "../../config";
-import mysql from 'mysql2/promise';
+import mysql, { Pool } from 'mysql2/promise';
 
 const pool = mysql.createPool({
     host: config.mysql.host,
@@ -11,7 +11,7 @@ const pool = mysql.createPool({
     queueLimit: 0
 });
 
-const getConnection = async () => {
+const getConnection = (): Pool => {
     return pool;
 }
 

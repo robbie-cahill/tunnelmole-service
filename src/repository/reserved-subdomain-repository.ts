@@ -6,14 +6,15 @@ const RESERVED_DOMAINS = 'reserved_domains'
 // Find subdomains not belonging to a specific apiKey
 const findSubdomainsNotBelongingToApiKey = async (apiKey: string, subdomain: string): Promise<ReservedDomain | undefined> => {
     try {
-        const [rows]: any = await runPreparedStatement(
+        const [rows] = await runPreparedStatement(
             `
             SELECT * FROM ${RESERVED_DOMAINS}
             WHERE subdomain = ? AND apiKey <> ?
             `,
             [subdomain, apiKey]
         );
-        return rows[0] ?? undefined;
+        const reservedDomains = rows as ReservedDomain[];
+        return reservedDomains[0] ?? undefined;
     } catch (error) {
         console.error('Failed to find subdomains not belonging to apiKey:', error);
         throw error; // Ensure the caller can handle the error
@@ -23,14 +24,15 @@ const findSubdomainsNotBelongingToApiKey = async (apiKey: string, subdomain: str
 // Find by subdomain
 const findBySubdomain = async (subdomain: string): Promise<ReservedDomain | undefined> => {
     try {
-        const [rows]: any = await runPreparedStatement(
+        const [rows] = await runPreparedStatement(
             `
             SELECT * FROM ${RESERVED_DOMAINS}
             WHERE subdomain = ?
             `,
             [subdomain]
         );
-        return rows[0] ?? undefined;
+        const reservedDomains = rows as ReservedDomain[];
+        return reservedDomains[0] ?? undefined;
     } catch (error) {
         console.error('Failed to find by subdomain:', error);
         throw error; // Ensure the caller can handle the error
@@ -40,14 +42,15 @@ const findBySubdomain = async (subdomain: string): Promise<ReservedDomain | unde
 // Count reserved domains by apiKey
 const countReservedDomainsByApiKey = async (apiKey: string): Promise<number> => {
     try {
-        const [rows]: any = await runPreparedStatement(
+        const [rows] = await runPreparedStatement(
             `
             SELECT COUNT(*) AS reservedDomainsCount FROM ${RESERVED_DOMAINS}
             WHERE apiKey = ?
             `,
             [apiKey]
         );
-        return rows[0].reservedDomainsCount ?? 0;
+        const reservedDomainCounts = rows as { reservedDomainsCount: number }[];
+        return reservedDomainCounts[0]?.reservedDomainsCount ?? 0;
     } catch (error) {
         console.error('Failed to count reserved domains by apiKey:', error);
         throw error; // Ensure the caller can handle the error
@@ -55,7 +58,7 @@ const countReservedDomainsByApiKey = async (apiKey: string): Promise<number> => 
 };
 
 // Add a reserved domain
-const addReservedDomain = async (reservedDomain: ReservedDomain) => {
+const addReservedDomain = async (reservedDomain: ReservedDomain): Promise<void> => {
     const existingReservedDomain = await findBySubdomain(reservedDomain.subdomain);
     if (existingReservedDomain !== undefined) {
         return;

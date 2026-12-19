@@ -5,12 +5,13 @@ import Proxy from "../proxy";
 
 const topSecretPassword = config.server.password;
 
-const tunnelmoleConnections = async function(req : Request, res : Response) {
+const tunnelmoleConnections = function(req : Request, res : Response): void {
     const password = req.query.password ?? "";
 
     if (password !== topSecretPassword) {
         res.status(401);
         res.send("Unauthorized. Your attempt has been logged");
+        return;
     }
 
     const proxy = Proxy.getInstance();

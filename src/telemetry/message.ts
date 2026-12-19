@@ -1,8 +1,6 @@
 interface Message {
     type: string,
-    data: {
-        [key: string]: unknown 
-    }
+    data: Record<string, unknown>
 }
 
 export { Message }
