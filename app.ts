@@ -7,7 +7,10 @@ import getRawBody from 'raw-body';
 import unreserveSubdomain from './src/handlers/unreserve-subdomain';
 import config from './config';
 import { PAYLOAD_TOO_LARGE } from './src/http/status-codes';
+import { httpMetricsMiddleware } from './src/observability/http-metrics';
 const app = express();
+
+app.use(httpMetricsMiddleware);
 
 const isEntityTooLargeError = (error: unknown): boolean => {
     return typeof error === 'object' &&

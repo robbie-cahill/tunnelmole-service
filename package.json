@@ -15,6 +15,10 @@
   "author": "",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.303.0",
+    "@opentelemetry/resources": "^3.2.0",
+    "@opentelemetry/sdk-metrics": "^3.2.0",
     "@types/express": "^4.17.6",
     "@types/moment": "^2.13.0",
     "@types/nanoid": "^2.1.0",

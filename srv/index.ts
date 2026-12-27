@@ -1,6 +1,10 @@
 // This makes Node report Typescript line numbers in the stacktrace for less confusion
 import 'source-map-support/register';
 
+// Must be imported before the app/websocket so the meter provider is registered
+// before any module creates instruments.
+import '../src/observability/otel';
+
 import app from "../app";
 import config from "../config";
 import WebSocket from 'ws';
